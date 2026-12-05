@@ -2,7 +2,7 @@
 
 Mantar pano görünümünde bir yapılacaklar uygulaması. Her görev panoya raptiyeyle tutturulmuş bir yapışkan not gibi durur. Web Geliştirme JavaScript eğitimi proje ödevi olarak React, TypeScript ve Tailwind CSS ile hazırlandı.
 
-**Canlı demo:** _Netlify linki buraya eklenecek_
+Canlı demo:https://to-dolistbysila.netlify.app/
 
 ![Uygulama ekran görüntüsü](docs/screenshot.jpg)
 
