@@ -1,0 +1,302 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@theme inline {
+  --color-board: var(--t-board);
+  --color-frame: var(--t-frame);
+  --color-paper: var(--t-paper);
+  --color-paper-ink: var(--t-paper-ink);
+  --color-ink: var(--t-ink);
+  --color-ink-soft: var(--t-ink-soft);
+  --color-accent: var(--t-accent);
+  --color-on-accent: var(--t-on-accent);
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-script: 'Caveat', 'Patrick Hand', cursive;
+}
+
+/* Doku katmanları: ince benekler ve iri lekeler (mantar görünümü) */
+:root {
+  --noise-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.13 0 0 0 0 0.04 0 0 0 1.4 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.8 0 0 0 0.55 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-lines: repeating-linear-gradient(transparent 0 27px, rgb(0 0 0 / 0.07) 27px 28px);
+}
+
+/* ---------- Pano temaları ---------- */
+
+:root,
+[data-theme='mantar'] {
+  --t-board: #c49565;
+  --t-texture: var(--noise-fine), var(--noise-coarse);
+  --t-frame: #6e4524;
+  --t-frame-light: #9a6a3f;
+  --t-paper: #fbf7ee;
+  --t-paper-ink: #3a2a1c;
+  --t-ink: #2b2620;
+  --t-ink-soft: rgb(43 38 32 / 0.62);
+  --t-accent: #2b2620;
+  --t-on-accent: #fbf7ee;
+  --t-tape: rgb(240 226 190 / 0.82);
+  --note-genel: #fff27a;
+  --note-spor: #bfe98d;
+  --note-okul: #a6d8f7;
+  --note-bulusma: #ffb8cb;
+  --note-ev: #ffcf8e;
+  --note-alinacaklar: #dcc6f2;
+  --note-istek: #aeefd9;
+  color-scheme: light;
+}
+
+[data-theme='gece'] {
+  --t-board: #2b2e35;
+  --t-texture: var(--noise-felt);
+  --t-frame: #141518;
+  --t-frame-light: #2a2c31;
+  --t-paper: #e9e4d8;
+  --t-paper-ink: #22201c;
+  --t-ink: #23211d;
+  --t-ink-soft: rgb(35 33 29 / 0.62);
+  --t-accent: #23211d;
+  --t-on-accent: #e9e4d8;
+  --t-tape: rgb(205 196 172 / 0.75);
+  --note-genel: #e9dc7a;
+  --note-spor: #aed58a;
+  --note-okul: #9cc7e6;
+  --note-bulusma: #eba8ba;
+  --note-ev: #eec08a;
+  --note-alinacaklar: #c7b6e0;
+  --note-istek: #9fdcc7;
+  color-scheme: dark;
+}
+
+[data-theme='turkuaz'] {
+  --t-board: #2f8a86;
+  --t-texture: var(--noise-felt);
+  --t-frame: #c9a37a;
+  --t-frame-light: #e2c39d;
+  --t-paper: #fdfaf2;
+  --t-paper-ink: #1d3b39;
+  --t-ink: #23302f;
+  --t-ink-soft: rgb(35 48 47 / 0.62);
+  --t-accent: #1d3b39;
+  --t-on-accent: #fdfaf2;
+  --t-tape: rgb(255 244 214 / 0.8);
+  --note-genel: #fff4a8;
+  --note-spor: #d3f2a6;
+  --note-okul: #d4ecff;
+  --note-bulusma: #ffc9b5;
+  --note-ev: #ffe0a8;
+  --note-alinacaklar: #e8dcff;
+  --note-istek: #fbd3e9;
+}
+
+[data-theme='sonbahar'] {
+  --t-board: #9c6a3c;
+  --t-texture: var(--noise-fine), var(--noise-coarse);
+  --t-frame: #3f2412;
+  --t-frame-light: #6a3f22;
+  --t-paper: #f8eedb;
+  --t-paper-ink: #3b2416;
+  --t-ink: #33241a;
+  --t-ink-soft: rgb(51 36 26 / 0.62);
+  --t-accent: #8a3a17;
+  --t-on-accent: #f8eedb;
+  --t-tape: rgb(236 214 170 / 0.8);
+  --note-genel: #f2c14e;
+  --note-spor: #c5c97a;
+  --note-okul: #cfe0d6;
+  --note-bulusma: #ef8d63;
+  --note-ev: #f6e1b4;
+  --note-alinacaklar: #e3b9a0;
+  --note-istek: #e8a3a3;
+}
+
+[data-theme='dreamcore'] {
+  --t-board: #e6dcff;
+  --t-texture: radial-gradient(circle at 15% 20%, rgb(255 209 234 / 0.9), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgb(207 230 255 / 0.95), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgb(201 255 242 / 0.7), transparent 50%), var(--noise-felt);
+  --t-frame: #ffffff;
+  --t-frame-light: #f6efff;
+  --t-paper: #fffaff;
+  --t-paper-ink: #4a3a6b;
+  --t-ink: #3f3358;
+  --t-ink-soft: rgb(63 51 88 / 0.6);
+  --t-accent: #8b5cf6;
+  --t-on-accent: #ffffff;
+  --t-tape: rgb(255 255 255 / 0.7);
+  --note-genel: #fff6b3;
+  --note-spor: #c8f7dc;
+  --note-okul: #cfe6ff;
+  --note-bulusma: #ffd1ea;
+  --note-ev: #ffe2c6;
+  --note-alinacaklar: #e6d6ff;
+  --note-istek: #c9fff2;
+}
+
+[data-theme='dark-academia'] {
+  --t-board: #3a3026;
+  --t-texture: var(--noise-fine), var(--noise-felt);
+  --t-frame: #1d1610;
+  --t-frame-light: #33271b;
+  --t-paper: #efe3c8;
+  --t-paper-ink: #2a2118;
+  --t-ink: #2a2118;
+  --t-ink-soft: rgb(42 33 24 / 0.62);
+  --t-accent: #2a2118;
+  --t-on-accent: #efe3c8;
+  --t-tape: rgb(214 196 156 / 0.75);
+  --note-genel: #efe3c8;
+  --note-spor: #c9d3b4;
+  --note-okul: #c6d3d9;
+  --note-bulusma: #e3c2b0;
+  --note-ev: #e8d5a9;
+  --note-alinacaklar: #d3c6d8;
+  --note-istek: #c6d9cf;
+  color-scheme: dark;
+}
+
+/* ---------- Genel ---------- */
+
+html {
+  min-height: 100%;
+  background-color: var(--t-frame);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-hand);
+  color: var(--t-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.board {
+  background-color: var(--t-board);
+  background-image: var(--t-texture);
+}
+
+/* Ahşap çerçeve */
+.board-frame {
+  border: 14px solid var(--t-frame);
+  border-image: linear-gradient(135deg, var(--t-frame-light), var(--t-frame) 40%, var(--t-frame-light) 70%, var(--t-frame)) 1;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), inset 0 6px 18px rgb(0 0 0 / 0.25);
+}
+
+/* Yapışkan not */
+.note-paper {
+  position: relative;
+  transform: rotate(var(--r, 0deg));
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.12),
+    0 10px 14px -8px rgb(0 0 0 / 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+}
+.note-paper::after {
+  /* alt köşede hafif kıvrılma */
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38px;
+  height: 22px;
+  background: linear-gradient(135deg, transparent 50%, rgb(0 0 0 / 0.07) 50%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .note-paper:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow:
+      0 2px 2px rgb(0 0 0 / 0.1),
+      0 18px 22px -10px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* Kağıt şeritler (başlık, arama, bölüm etiketleri) */
+.paper {
+  background: var(--t-paper);
+  color: var(--t-paper-ink);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1), 0 8px 12px -8px rgb(0 0 0 / 0.4);
+}
+
+/* Maskeleme bandı */
+.tape {
+  background: var(--t-tape);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  clip-path: polygon(2% 0, 98% 3%, 100% 50%, 97% 100%, 3% 96%, 0 55%);
+}
+
+.lined {
+  background-image: var(--paper-lines);
+  background-attachment: local;
+  line-height: 28px;
+}
+
+/* Elle çizilmiş üstü çizili çizgi */
+.strike-path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw-line 0.45s ease-out forwards;
+}
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Söküldüğünde not düşer */
+.falling {
+  animation: fall 0.45s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes fall {
+  to {
+    transform: translateY(80px) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* Yeni asılan not */
+.pinned-in {
+  animation: pin-in 0.35s ease-out;
+}
+@keyframes pin-in {
+  from {
+    transform: translateY(-14px) rotate(calc(var(--r, 0deg) - 4deg)) scale(1.04);
+    opacity: 0;
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.3s ease-out;
+}
+@keyframes toast-in {
+  from {
+    transform: translate(-50%, 20px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .falling,
+  .pinned-in,
+  .toast-in {
+    animation: none;
+  }
+}
+
+/* Dokunmatik ekranlarda not butonları hep görünsün */
+@media (hover: none) {
+  .note-actions {
+    opacity: 1 !important;
+  }
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
